@@ -75,6 +75,7 @@ class _BlogListScreenState extends State<BlogListScreen> {
 
           return ListView.builder(
             itemCount: snapshot.docs.length,
+            padding: EdgeInsets.only(top: 12, bottom: 12),
             itemBuilder: (context, index) {
               // if we reached the end of the currently obtained items, we try to
               // obtain more items

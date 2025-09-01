@@ -1,8 +1,9 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter_blog/main.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_blog/screens/auth/login_screen.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -27,19 +28,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
       context.replace(LoginScreen.route);
     }
   }
-
-  Future _selectImageFromGallery() async {
-    final pickedImage =
-        await ImagePicker().pickImage(source: ImageSource.gallery);
-
-    if (pickedImage != null) {
-      setState(() {
-        selectedImage = File(pickedImage.path);
-      });
-    }
-  }
-
-  // bool get isDarkMode => Theme.of(context).brightness == Brightness.dark;
 
   @override
   Widget build(BuildContext context) {
@@ -96,28 +84,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ),
           ),
           const SizedBox(height: 32),
-          ListTile(
-            leading: const Icon(Icons.camera_alt),
-            title: const Text("Upload Profile Image"),
-            onTap: _selectImageFromGallery,
+          Consumer(
+            builder: (context, ref, child) {
+              final isLightMode = ref.watch(themeProvider);
+              final themeNotifier = ref.read(themeProvider.notifier);
+
+              return ListTile(
+                leading: Icon(isLightMode ? Icons.light_mode : Icons.dark_mode),
+                title: Text('Theme Mode'),
+                trailing: Switch(
+                  value: isLightMode,
+                  onChanged: (val) {
+                    themeNotifier.toggle();
+                  },
+                ),
+              );
+            },
           ),
-          const SizedBox(height: 16),
-          selectedImage != null
-              ? Image.file(selectedImage!)
-              : Text("Test Image"),
-          // ListTile(
-          //   leading: Icon(isDarkMode ? Icons.dark_mode : Icons.light_mode),
-          //   title: Text('Dark Mode'),
-          //   trailing: Switch(
-          //     value: isDarkMode,
-          //     onChanged: (val) {
-          //       ScaffoldMessenger.of(context).showSnackBar(
-          //         const SnackBar(
-          //             content: Text('Theme toggle not implemented.')),
-          //       );
-          //     },
-          //   ),
-          // ),
           const Divider(),
           const SizedBox(height: 24),
           ListTile(
