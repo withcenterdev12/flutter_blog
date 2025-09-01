@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_blog/screens/blog/blog_list_screen.dart';
 import 'package:flutter_blog/screens/profile/profile_screen.dart';
-import 'package:go_router/go_router.dart';
 
 class MainScreen extends StatefulWidget {
   final Widget child;
